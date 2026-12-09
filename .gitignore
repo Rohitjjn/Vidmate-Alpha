@@ -1,0 +1,29 @@
+# Gradle / build outputs
+.gradle/
+**/build/
+.kotlin/
+local.properties
+
+# Android SDK / IDE
+.idea/
+*.iml
+captures/
+
+# Secrets and signing material
+*.jks
+*.keystore
+*.p12
+keystore.properties
+
+# Binaries that must not be committed
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Analysis inputs/outputs (regenerate with scripts)
+android-reverse-engineering/*
+!android-reverse-engineering/README.md
+!android-reverse-engineering/analysis/
+!android-reverse-engineering/analysis/*.md
+!android-reverse-engineering/scripts/
