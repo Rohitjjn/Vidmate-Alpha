@@ -1,0 +1,22 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/home/codespace/android-sdk/build-tools/36.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: 1d305bee10f93f4b6214cca6c5b603ddf336263fc43e77b1c8e143faa70574a7
+Signer #1 certificate SHA-1 digest: 53e125e6a0f2f681572a23e42da4d516707eadde
+Signer #1 certificate MD5 digest: 6547be45ff8d25da59a5c690fae15a6e
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: bdd2cf8f861376c026fd07c3d878e73ad6d8b351db7d493fda09168424171ded
+Signer #1 public key SHA-1 digest: 998507480ad38e5104ab83aee962313c394064aa
+Signer #1 public key MD5 digest: 6411b2ca4ff5e689c26ee495bc6482d5
