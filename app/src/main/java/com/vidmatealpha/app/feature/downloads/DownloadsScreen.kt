@@ -28,6 +28,7 @@ fun DownloadsScreen(
     onResume: (String) -> Unit,
     onCancel: (String) -> Unit,
     onRemove: (String) -> Unit,
+    onPlay: (DownloadTask) -> Unit,
 ) {
     if (tasks.isEmpty()) {
         Column(
@@ -51,7 +52,7 @@ fun DownloadsScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         items(tasks, key = { it.request.id }) { task ->
-            DownloadRow(task, onPause, onResume, onCancel, onRemove)
+            DownloadRow(task, onPause, onResume, onCancel, onRemove, onPlay)
         }
     }
 }
@@ -63,6 +64,7 @@ private fun DownloadRow(
     onResume: (String) -> Unit,
     onCancel: (String) -> Unit,
     onRemove: (String) -> Unit,
+    onPlay: (DownloadTask) -> Unit,
 ) {
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(
@@ -100,6 +102,10 @@ private fun DownloadRow(
                         TextButton(onClick = { onRemove(task.request.id) }) { Text("Remove") }
                     }
                     DownloadStatus.COMPLETED -> {
+                        TextButton(
+                            onClick = { onPlay(task) },
+                            enabled = task.filePath != null,
+                        ) { Text("Play") }
                         TextButton(onClick = { onRemove(task.request.id) }) { Text("Remove") }
                     }
                 }

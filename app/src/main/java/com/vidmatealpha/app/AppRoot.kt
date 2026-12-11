@@ -15,8 +15,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.collectAsState
+import com.vidmatealpha.app.download.DownloadService
 import com.vidmatealpha.app.feature.downloads.DownloadsScreen
+import com.vidmatealpha.app.feature.player.PlayerActivity
 import com.vidmatealpha.app.feature.home.HomeScreen
 import com.vidmatealpha.app.feature.library.LibraryScreen
 import com.vidmatealpha.app.feature.settings.SettingsScreen
@@ -28,6 +31,7 @@ import com.vidmatealpha.core.download.DownloadRequest
 @Composable
 fun AppRoot(app: VidMateAlphaApp) {
     var current by rememberSaveable { mutableStateOf(Destination.HOME) }
+    val context = LocalContext.current
     val engine = app.downloadEngine
     val tasks by engine.state.collectAsState()
 
@@ -60,6 +64,7 @@ fun AppRoot(app: VidMateAlphaApp) {
                                 fileName = fileName,
                             ),
                         )
+                        DownloadService.start(context)
                         current = Destination.DOWNLOADS
                     },
                 )
@@ -69,6 +74,9 @@ fun AppRoot(app: VidMateAlphaApp) {
                     onResume = engine::resume,
                     onCancel = engine::cancel,
                     onRemove = engine::remove,
+                    onPlay = { task ->
+                        task.filePath?.let { context.startActivity(PlayerActivity.intent(context, it)) }
+                    },
                 )
                 Destination.LIBRARY -> LibraryScreen()
                 Destination.VAULT -> VaultScreen(
